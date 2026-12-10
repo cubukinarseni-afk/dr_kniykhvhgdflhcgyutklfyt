@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Для тебя</title>
+<title>Ульяша ты супер</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -390,28 +390,8 @@ const cloud=(x,y)=>{R(X,'#fff',x,y+2,16,3);R(X,'#fff',x+3,y,9,3);R(X,'#e3edf6',x
 let fw=[],pa=[],sp=[],lastF=0;
 const FC=['#ff5d73','#ffd166','#7ee0a8','#6ec6ff','#ff9ef0','#ffffff'],SPC=['#ffe9a0','#ffffff','#9fb6ff','#ff9ef0'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function rocket(){fw.push({x:14+Math.random()*92,y:128,vy:-1.7-Math.random()*.5,ty:20+Math.random()*38})}
-function boom(x,y){
-  const a=pick(FC),b=pick(FC);
-  for(let i=0;i<28;i++){
-    const g=i/28*6.283,v=.5+(i%2)*.35+Math.random()*.15;
-    pa.push({x,y,vx:Math.cos(g)*v,vy:Math.sin(g)*v,l:1,c:i%2?a:b});
-  }
-  sfx('boom');
-}
-function fireworks(){
-  fw=fw.filter(r=>{
-    r.y+=r.vy;R(X,'#fff',r.x,r.y,1,2);R(X,'#ffd166',r.x,r.y+2,1,2);
-    if(r.y<=r.ty){boom(r.x,r.y);return false}
-    return true;
-  });
-  pa=pa.filter(p=>{
-    p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.985;p.l-=.011;
-    if(p.l<=0)return false;
-    const z=p.l>.4?2:1;R(X,p.c,p.x,p.y,z,z);
-    return true;
-  });
-}
+function rocket(){}
+function fireworks(){}
 function sparkle(x,y,n){
   for(let i=0;i<n;i++)sp.push({x:x+Math.random()*6-3,y:y+Math.random()*6-3,vx:Math.random()*.6-.3,vy:-Math.random()*.5,l:1,c:pick(SPC)});
 }
